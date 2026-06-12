@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=["https://claude.ai","https://preview.claude.ai"];var x=true;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Virtual Executive Assistant — Jehnn Audrie Benito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  deck-stage:not(:defined) { visibility: hidden; }
+
+  :root {
+    --paper:    #f3efe6;
+    --paper-2:  #ece5d6;
+    --espresso: #221d17;
+    --cream:    #f3efe6;
+    --ink:      #211c16;
+    --ink-soft: #6f6658;
+    --accent:   #9c7a4d;
+    --accent-soft: #c7ad84;
+    --line:     rgba(33,28,22,0.16);
+    --line-dk:  rgba(243,239,230,0.18);
+
+    --font-display: 'Newsreader', Georgia, serif;
+    --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+
+    --type-display: 92px;
+    --type-title:   64px;
+    --type-subtitle:40px;
+    --type-lead:    31px;
+    --type-body:    26px;
+    --type-small:   24px;
+    --type-eyebrow: 24px;
+
+    --pad-x: 120px;
+    --pad-top: 92px;
+    --pad-bottom: 84px;
+    --gap-title: 38px;
+    --gap-item: 24px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: #100d0a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- slide base ---------- */
+  section.slide {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+    font-size: var(--type-body);
+    line-height: 1.5;
+  }
+  section.slide--dark { background: var(--espresso); color: var(--cream); }
+  section.slide--alt  { background: var(--paper-2); }
+
+  .frame {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+    min-height: 0;
+  }
+
+  /* ---------- shared type ---------- */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--type-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    white-space: nowrap;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 46px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .slide--dark .eyebrow { color: var(--accent-soft); }
+  .slide--dark .eyebrow::before { background: var(--accent-soft); }
+
+  .stitle {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--type-title);
+    line-height: 1.04;
+    letter-spacing: -0.012em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .shead { display: flex; flex-direction: column; gap: 26px; }
+  .lead {
+    font-family: var(--font-display);
+    font-size: var(--type-lead);
+    font-weight: 400;
+    line-height: 1.34;
+    color: var(--ink);
+    max-width: 22ch;
+    text-wrap: pretty;
+  }
+  .muted { color: var(--ink-soft); }
+  .slide--dark .muted { color: rgba(243,239,230,0.66); }
+
+  /* ---------- cover ---------- */
+  .cover { flex: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; }
+  .cover__text {
+    padding: var(--pad-top) 80px var(--pad-bottom) var(--pad-x);
+    display: flex; flex-direction: column; justify-content: center; gap: 34px;
+  }
+  .cover__display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--type-display);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .cover__display em { font-style: italic; color: var(--accent); }
+  .cover__name {
+    font-family: var(--font-sans);
+    font-size: var(--type-subtitle);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .cover__sub { font-size: var(--type-body); color: var(--ink-soft); max-width: 30ch; line-height: 1.5; }
+  .cover__photo { position: relative; overflow: hidden; background: var(--espresso); }
+  .cover__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+  .cover__tag {
+    position: absolute; left: 0; bottom: 56px;
+    background: var(--accent); color: #fff;
+    font-size: var(--type-small); font-weight: 600; letter-spacing: 0.04em;
+    padding: 16px 30px 16px 26px;
+  }
+
+  /* ---------- two-column compare (problem) ---------- */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0; flex: 1; margin-top: var(--gap-title); border-top: 1px solid var(--line); }
+  .compare__col { padding: 44px 56px 10px 0; }
+  .compare__col + .compare__col { padding-left: 56px; border-left: 1px solid var(--line); }
+  .compare__h { font-size: var(--type-small); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 28px; }
+  .compare__h.is-accent { color: var(--accent); }
+  .clist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+  .clist li { font-size: var(--type-body); display: flex; align-items: baseline; gap: 16px; line-height: 1.35; }
+  .clist li::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; transform: translateY(-2px); background: var(--ink-soft); }
+  .compare__col--accent .clist li { font-family: var(--font-display); font-size: var(--type-lead); }
+  .compare__col--accent .clist li::before { background: var(--accent); }
+
+  /* ---------- pillars (promise) ---------- */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px; flex: 1; margin-top: var(--gap-title); }
+  .pillar { display: flex; flex-direction: column; gap: 20px; padding-top: 34px; border-top: 3px solid var(--accent); }
+  .pillar__n { font-family: var(--font-display); font-size: 40px; font-style: italic; color: var(--accent); line-height: 1; }
+  .pillar__h { font-family: var(--font-display); font-size: var(--type-subtitle); font-weight: 500; margin: 0; line-height: 1.08; }
+  .pillar__b { font-size: var(--type-body); color: var(--ink-soft); line-height: 1.45; }
+
+  /* ---------- about ---------- */
+  .about { flex: 1; display: grid; grid-template-columns: 0.82fr 1.18fr; }
+  .about__photo { position: relative; overflow: hidden; background: var(--espresso); }
+  .about__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .about__text { padding: var(--pad-top) var(--pad-x) var(--pad-bottom) 84px; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+  .about__bio { font-family: var(--font-display); font-size: var(--type-lead); line-height: 1.4; max-width: 28ch; }
+  .stats { display: flex; gap: 56px; }
+  .stat__n { font-family: var(--font-display); font-size: 60px; line-height: 1; color: var(--accent); }
+  .stat__l { font-size: var(--type-small); color: var(--ink-soft); margin-top: 10px; max-width: 14ch; }
+  .creds { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip { font-size: var(--type-small); font-weight: 500; padding: 11px 22px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); white-space: nowrap; }
+
+  /* ---------- service grid ---------- */
+  .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 1px; flex: 1; margin-top: var(--gap-title); background: var(--line); border: 1px solid var(--line); }
+  .svc { background: var(--paper); padding: 34px 36px; display: flex; flex-direction: column; gap: 14px; }
+  .svc__h { font-family: var(--font-display); font-size: 32px; font-weight: 500; margin: 0; line-height: 1.1; }
+  .svc__h .num { font-family: var(--font-sans); font-size: var(--type-small); color: var(--accent); font-weight: 600; margin-right: 14px; }
+  .svc__list { font-size: var(--type-small); color: var(--ink-soft); line-height: 1.5; margin: 0; }
+
+  /* ---------- differentiator ---------- */
+  .diff { flex: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0; margin-top: var(--gap-title); }
+  .diff__col { padding: 40px 54px; }
+  .diff__tag { font-size: var(--type-small); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+  .diff__h { font-family: var(--font-display); font-size: 42px; font-weight: 500; margin: 0 0 22px; line-height: 1.05; }
+  .diff__b { font-size: var(--type-body); color: var(--ink-soft); line-height: 1.5; }
+  .diff__mid { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 8px; }
+  .diff__plus { width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 46px; line-height: 1; }
+  .diff__midlabel { font-size: var(--type-small); font-weight: 600; color: var(--ink); writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 0.1em; display: none; }
+  .diff__col--r { border-left: 1px solid var(--line); }
+
+  /* ---------- process ---------- */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; flex: 1; margin-top: var(--gap-title); }
+  .step { display: flex; flex-direction: column; gap: 18px; padding-top: 30px; border-top: 1px solid var(--line); position: relative; }
+  .step__n { font-family: var(--font-display); font-size: 56px; font-style: italic; color: var(--accent); line-height: 1; }
+  .step__h { font-family: var(--font-display); font-size: 30px; font-weight: 500; margin: 0; line-height: 1.12; }
+  .step__b { font-size: var(--type-small); color: var(--ink-soft); line-height: 1.45; }
+
+  /* ---------- track record ---------- */
+  .record { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; flex: 1; margin-top: var(--gap-title); background: var(--line); border: 1px solid var(--line); }
+  .rec { background: var(--paper); padding: 40px 46px; display: flex; flex-direction: column; gap: 8px; }
+  .rec__sector { font-size: var(--type-small); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .rec__co { font-family: var(--font-display); font-size: 38px; font-weight: 500; margin: 0; line-height: 1.05; }
+  .rec__role { font-size: var(--type-body); color: var(--ink); }
+  .rec__meta { font-size: var(--type-small); color: var(--ink-soft); margin-top: auto; padding-top: 16px; line-height: 1.4; }
+
+  /* ---------- proof ---------- */
+  .proof { flex: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; margin-top: var(--gap-title); align-items: center; }
+  .proof__quote { font-family: var(--font-display); font-size: 46px; font-weight: 400; line-height: 1.28; letter-spacing: -0.01em; }
+  .proof__quote em { font-style: italic; color: var(--accent-soft); }
+  .proof__by { font-size: var(--type-small); color: rgba(243,239,230,0.6); margin-top: 30px; }
+  .pstats { display: flex; flex-direction: column; gap: 34px; }
+  .pstat { border-left: 3px solid var(--accent-soft); padding-left: 26px; }
+  .pstat__n { font-family: var(--font-display); font-size: 52px; line-height: 1; color: var(--cream); }
+  .pstat__l { font-size: var(--type-small); color: rgba(243,239,230,0.7); margin-top: 12px; line-height: 1.4; }
+
+  /* ---------- tools ---------- */
+  .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px 80px; flex: 1; margin-top: var(--gap-title); align-content: center; }
+  .toolcat__h { font-size: var(--type-small); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .toolcat__items { display: block; line-height: 1.7; }
+  .tool { font-family: var(--font-display); font-size: 28px; display: inline; }
+  .tool:not(:last-child)::after { content: " · "; color: var(--accent); }
+
+  /* ---------- engagement ---------- */
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; flex: 1; margin-top: var(--gap-title); }
+  .way { display: flex; flex-direction: column; gap: 16px; padding: 40px 36px; background: var(--paper); border: 1px solid var(--line); }
+  .way--feature { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+  .way__tag { font-size: var(--type-small); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .way--feature .way__tag { color: var(--accent-soft); }
+  .way__h { font-family: var(--font-display); font-size: 36px; font-weight: 500; margin: 0; line-height: 1.08; }
+  .way__b { font-size: var(--type-small); line-height: 1.5; color: var(--ink-soft); }
+  .way--feature .way__b { color: rgba(243,239,230,0.72); }
+  .way__best { margin-top: auto; padding-top: 18px; font-size: var(--type-small); }
+  .way__best span { color: var(--ink-soft); }
+  .way--feature .way__best span { color: var(--accent-soft); }
+
+  /* ---------- CTA ---------- */
+  .cta { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 40px; align-items: flex-start; }
+  .cta__display { font-family: var(--font-display); font-size: 84px; font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; margin: 0; max-width: 18ch; }
+  .cta__display em { font-style: italic; color: var(--accent-soft); }
+  .cta__sub { font-size: var(--type-lead); color: rgba(243,239,230,0.72); max-width: 32ch; line-height: 1.4; }
+  .cta__row { display: flex; gap: 18px; align-items: center; margin-top: 8px; }
+  .cta__btn { background: var(--accent); color: #fff; font-family: var(--font-sans); font-weight: 600; font-size: var(--type-body); padding: 20px 38px; border-radius: 4px; }
+  .cta__contact { display: flex; gap: 40px; margin-top: 10px; font-size: var(--type-body); }
+  .cta__contact span { color: var(--accent-soft); display: block; font-size: var(--type-small); margin-bottom: 6px; letter-spacing: 0.06em; }
+
+  .footer { display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: var(--ink-soft); letter-spacing: 0.04em; padding-top: 22px; margin-top: auto; border-top: 1px solid var(--line); }
+  .footer--dark { color: rgba(243,239,230,0.55); border-top-color: var(--line-dk); }
+
+  /* entrance — transform-only so content is never captured blank (PDF/PPTX/screenshots safe) */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-deck-active] .anim { animation: rise 0.55s cubic-bezier(0.2,0.7,0.2,1) both; }
+    [data-deck-active] .anim:nth-child(2) { animation-delay: 0.05s; }
+    [data-deck-active] .anim:nth-child(3) { animation-delay: 0.1s; }
+    [data-deck-active] .anim:nth-child(4) { animation-delay: 0.15s; }
+    @keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
+  }
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- 1 · COVER -->
+  <section class="slide" data-label="Cover">
+    <div class="cover">
+      <div class="cover__text">
+        <span class="eyebrow anim">Executive &amp; Operations Support</span>
+        <h1 class="cover__display anim">Your Virtual <em>Executive</em> Assistant</h1>
+        <p class="cover__name anim">Jehnn Audrie Benito</p>
+        <p class="cover__sub anim">I give founders and executives their time back — running the admin, the systems, and the marketing behind the scenes.</p>
+      </div>
+      <div class="cover__photo">
+        <img src="assets/audrie.jpg" alt="Jehnn Audrie Benito" />
+        <div class="cover__tag">4+ years supporting C-suite leaders</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · PROBLEM -->
+  <section class="slide" data-label="The cost of your time">
+    <div class="frame">
+      <div class="shead">
+        <span class="eyebrow anim">The Problem</span>
+        <h2 class="stitle anim">The cost of your time</h2>
+      </div>
+      <div class="compare anim">
+        <div class="compare__col">
+          <p class="compare__h">What fills the day</p>
+          <ul class="clist">
+            <li>Inbox triage and back-and-forth scheduling</li>
+            <li>Travel booking and itinerary changes</li>
+            <li>Chasing follow-ups and updating the CRM</li>
+            <li>Formatting documents and pulling reports</li>
+          </ul>
+        </div>
+        <div class="compare__col compare__col--accent">
+          <p class="compare__h is-accent">What actually grows the business</p>
+          <ul class="clist">
+            <li>Time with clients and prospects</li>
+            <li>Strategy, vision, and big decisions</li>
+            <li>The work only you can do</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Your Virtual Executive Assistant</span>
+        <span>02</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · PROMISE -->
+  <section class="slide slide--alt" data-label="What I give you back">
+    <div class="frame">
+      <div class="shead">
+        <span class="eyebrow anim">The Promise</span>
+        <h2 class="stitle anim">What I give you back</h2>
+      </div>
+      <div class="pillars anim">
+        <div class="pillar">
+          <span class="pillar__n">i.</span>
+          <h3 class="pillar__h">Your time</h3>
+          <p class="pillar__b">The calendar, inbox, travel, and follow-through run quietly in the background — so your hours go to revenue, not logistics.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__n">ii.</span>
+          <h3 class="pillar__h">Your systems</h3>
+          <p class="pillar__b">SOPs, workflows, and automations that document how the business runs — so it keeps moving whether you're online or not.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__n">iii.</span>
+          <h3 class="pillar__h">Your growth</h3>
+          <p class="pillar__b">Content, email, and client follow-up handled end to end — the marketing engine that compounds while you focus elsewhere.</p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Your Virtual Executive Assistant</span>
+        <span>03</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · ABOUT -->
+  <section class="slide" data-label="Meet your assistant">
+    <div class="about">
+      <div class="about__photo">
+        <img src="assets/audrie.jpg" alt="Jehnn Audrie Benito" />
+      </div>
+      <div class="about__text">
+        <span class="eyebrow anim">About</span>
+        <p class="about__bio anim">A results-driven executive assistant who has supported C-suite leaders, real estate professionals, wealth managers, and online coaches across Canada and the Philippines.</p>
+        <div class="stats anim">
+          <div class="stat"><div class="stat__n">4+</div><div class="stat__l">years of EA experience</div></div>
+          <div class="stat"><div class="stat__n">4</div><div class="stat__l">industries supported</div></div>
+          <div class="stat"><div class="stat__n">2</div><div class="stat__l">countries &amp; time zones</div></div>
+        </div>
+        <div class="creds anim">
+          <span class="chip">Google PM Certified</span>
+          <span class="chip">Meta Marketing Certified</span>
+          <span class="chip">BA Journalism · UP Diliman</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · SERVICES -->
+  <section class="slide" data-label="What I take off your plate">
+    <div class="frame">
+      <div class="shead">
+        <span class="eyebrow anim">The Work</span>
+        <h2 class="stitle anim">What I take off your plate</h2>
+      </div>
+      <div class="grid6 anim">
+        <div class="svc">
+          <h3 class="svc__h"><span class="num">01</span>Executive support</h3>
+          <p class="svc__list">Calendar &amp; inbox management · scheduling · travel coordination · meeting prep · stakeholder liaison</p>
+        </div>
+        <div class="svc">
+          <h3 class="svc__h"><span class="num">02</span>Operations &amp; systems</h3>
+          <p class="svc__list">SOP development · workflow design · process automation · KPI tracking · document management</p>
+        </div>
+        <div class="svc">
+          <h3 class="svc__h"><span class="num">03</span>CRM &amp; automation</h3>
+          <p class="svc__list">GoHighLevel build-outs · pipelines · follow-up sequences · client-success tracking · retention</p>
+        </div>
+        <div class="svc">
+          <h3 class="svc__h"><span class="num">04</span>Marketing &amp; content</h3>
+          <p class="svc__list">Social media · email campaigns · graphic design · YouTube &amp; short-form editing · copywriting</p>
+        </div>
+        <div class="svc">
+          <h3 class="svc__h"><span class="num">05</span>Finance &amp; admin</h3>
+          <p class="svc__list">Bookkeeping support · transaction documents · reporting · filing systems &amp; protocols</p>
+        </div>
+        <div class="svc">
+          <h3 class="svc__h"><span class="num">06</span>Recruiting &amp; onboarding</h3>
+          <p class="svc__list">Sourcing &amp; screening · onboarding materials · new-hire documentation · team enablement</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · DIFFERENTIATOR -->
+  <section class="slide slide--alt" data-label="Two hires in one">
+    <div class="frame">
+      <div class="shead">
+        <span class="eyebrow anim">Why Me</span>
+        <h2 class="stitle anim">Two hires in one</h2>
+      </div>
+      <div class="diff anim">
+        <div class="diff__col">
+          <p class="diff__tag">The operator</p>
+          <h3 class="diff__h">Builds the systems</h3>
+          <p class="diff__b">Calendars, inboxes, SOPs, CRM automations, and reporting — the back office that keeps everything running and documented.</p>
+        </div>
+        <div class="diff__mid">
+          <span class="diff__plus">+</span>
+        </div>
+        <div class="diff__col diff__col--r">
+          <p class="diff__tag">The marketer</p>
+          <h3 class="diff__h">Runs the growth</h3>
+          <p class="diff__b">Content, email, social, and video produced in-house — the marketing most assistants can't touch, handled by the same person.</p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Most assistants do one. I connect both — with the systems that link them.</span>
+        <span>06</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · PROCESS -->
+  <section class="slide" data-label="How we'd work together">
+    <div class="frame">
+      <div class="shead">
+        <span class="eyebrow anim">The Process</span>
+        <h2 class="stitle anim">How we'd work together</h2>
+      </div>
+      <div class="steps anim">
+        <div class="step">
+          <span class="step__n">01</span>
+          <h3 class="step__h">Onboard &amp; audit</h3>
+          <p class="step__b">We map your day, your tools, and the tasks draining your time — then prioritize what to hand off first.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">02</span>
+          <h3 class="step__h">Build the systems</h3>
+          <p class="step__b">I document SOPs and set up the workflows and automations so handoffs are clean and repeatable.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">03</span>
+          <h3 class="step__h">Run operations</h3>
+          <p class="step__b">Calendar, inbox, CRM, and marketing run day to day — proactively, with minimal check-ins from you.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">04</span>
+          <h3 class="step__h">Report &amp; optimize</h3>
+          <p class="step__b">Regular KPI updates keep you informed, and we refine the systems as the business grows.</p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Your Virtual Executive Assistant</span>
+        <span>07</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · TRACK RECORD -->
+  <section class="slide" data-label="Trusted across industries">
+    <div class="frame">
+      <div class="shead">
+        <span class="eyebrow anim">Track Record</span>
+        <h2 class="stitle anim">Trusted across industries</h2>
+      </div>
+      <div class="record anim">
+        <div class="rec">
+          <span class="rec__sector">Real Estate</span>
+          <h3 class="rec__co">RE/MAX</h3>
+          <p class="rec__role">Virtual Executive Assistant</p>
+          <p class="rec__meta">Toronto, Canada · 2023–2026 · admin, marketing &amp; client success for a top-performing agent</p>
+        </div>
+        <div class="rec">
+          <span class="rec__sector">Finance</span>
+          <h3 class="rec__co">Private Wealth Manager</h3>
+          <p class="rec__role">Virtual Executive Assistant</p>
+          <p class="rec__meta">Canada · 2023–2024 · executive &amp; personal support, confidential client-facing operations</p>
+        </div>
+        <div class="rec">
+          <span class="rec__sector">Online Coaching</span>
+          <h3 class="rec__co">Debrocke Fitness</h3>
+          <p class="rec__role">Virtual Assistant</p>
+          <p class="rec__meta">Calgary, Canada · 2024–2025 · operations, CRM &amp; content to scale a coaching brand</p>
+        </div>
+        <div class="rec">
+          <span class="rec__sector">Beauty</span>
+          <h3 class="rec__co">Abielieve Hair Dreams</h3>
+          <p class="rec__role">VA / Social Media Manager</p>
+          <p class="rec__meta">Manila, Philippines · 2022–2023 · creative strategy &amp; social media growth</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · PROOF -->
+  <section class="slide slide--dark" data-label="Proof in the details">
+    <div class="frame">
+      <div class="shead">
+        <span class="eyebrow anim">Proof</span>
+        <h2 class="stitle anim">Proof in the details</h2>
+      </div>
+      <div class="proof anim">
+        <div class="proof__qwrap">
+          <p class="proof__quote">I don't just complete tasks. I build the <em>systems</em> behind them — so the work runs whether I'm online or not.</p>
+          <p class="proof__by">— how I approach every engagement</p>
+        </div>
+        <div class="pstats">
+          <div class="pstat">
+            <div class="pstat__n">Zero conflicts</div>
+            <div class="pstat__l">Executive calendars managed across multiple time zones with timely follow-through</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat__n">Full SOP libraries</div>
+            <div class="pstat__l">Documented workflows and templates that let teams scale without me in the room</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat__n">End-to-end CRM</div>
+            <div class="pstat__l">GoHighLevel automations and follow-up sequences built to improve retention</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer footer--dark">
+        <span>Your Virtual Executive Assistant</span>
+        <span>09</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · TOOLS -->
+  <section class="slide slide--alt" data-label="The tools I bring">
+    <div class="frame">
+      <div class="shead">
+        <span class="eyebrow anim">Tech Stack</span>
+        <h2 class="stitle anim">The tools I bring</h2>
+      </div>
+      <div class="tools anim">
+        <div class="toolcat">
+          <h3 class="toolcat__h">CRM &amp; Automation</h3>
+          <div class="toolcat__items">
+            <span class="tool">GoHighLevel</span><span class="tool">Notion</span><span class="tool">Zapier-style workflows</span>
+          </div>
+        </div>
+        <div class="toolcat">
+          <h3 class="toolcat__h">Productivity</h3>
+          <div class="toolcat__items">
+            <span class="tool">Google Workspace</span><span class="tool">Microsoft Office</span><span class="tool">Zoom</span><span class="tool">Slack</span>
+          </div>
+        </div>
+        <div class="toolcat">
+          <h3 class="toolcat__h">Marketing &amp; Content</h3>
+          <div class="toolcat__items">
+            <span class="tool">Email platforms</span><span class="tool">Social schedulers</span><span class="tool">Graphic design</span>
+          </div>
+        </div>
+        <div class="toolcat">
+          <h3 class="toolcat__h">Video &amp; Creative</h3>
+          <div class="toolcat__items">
+            <span class="tool">YouTube editing</span><span class="tool">Short-form / Reels</span><span class="tool">Brand assets</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · ENGAGEMENT -->
+  
+
+  <!-- 12 · CTA -->
+  <section class="slide slide--dark" data-label="Let's start">
+    <div class="frame">
+      <div class="cta">
+        <span class="eyebrow anim">Let's Begin</span>
+        <h2 class="cta__display anim">Hand me the busywork. <em>Take back your time.</em></h2>
+        <p class="cta__sub anim">Reply to this and we'll set up a quick onboarding to map what to take off your plate first.</p>
+        <div class="cta__contact anim">
+          <div><span>Email</span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2349464b4d4d425647514a4641464d4a574c0d4156504a4d46505063444e424a4f0d404c4e">[email&#160;protected]</a></div>
+          <div><span>Based in</span>Quezon City, PH · remote-ready</div>
+          <div><span>Availability</span>Open to new clients</div>
+        </div>
+      </div>
+      <div class="footer footer--dark">
+        <span>Jehnn Audrie Benito · Your Virtual Executive Assistant</span>
+        <span>12</span>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<div id="tweaks-root"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="deck-stage.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "#5f7a5c",
+    "displayFont": "Newsreader",
+    "paper": "#f3efe6"
+  }/*EDITMODE-END*/;
+
+  const ACCENTS = {
+    "#9c7a4d": "#c7ad84",  // camel
+    "#5f7a5c": "#9bb398",  // sage
+    "#5b6e8c": "#9fb0c7",  // slate blue
+    "#a85c46": "#cf9583"   // terracotta
+  };
+
+  function App() {
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    React.useEffect(() => {
+      const r = document.documentElement;
+      r.style.setProperty('--accent', t.accent);
+      r.style.setProperty('--accent-soft', ACCENTS[t.accent] || '#c7ad84');
+      r.style.setProperty('--paper', t.paper);
+      const display = t.displayFont === 'Spectral'
+        ? "'Spectral', Georgia, serif"
+        : t.displayFont === 'Hanken Grotesk'
+        ? "'Hanken Grotesk', system-ui, sans-serif"
+        : "'Newsreader', Georgia, serif";
+      r.style.setProperty('--font-display', display);
+    }, [t]);
+
+    return (
+      <TweaksPanel>
+        <TweakSection label="Accent" />
+        <TweakColor label="Accent color" value={t.accent}
+          options={Object.keys(ACCENTS)}
+          onChange={(v) => setTweak('accent', v)} />
+        <TweakSection label="Background" />
+        <TweakColor label="Paper tone" value={t.paper}
+          options={["#f3efe6", "#f4f1ec", "#efe9dd", "#f6f4f0"]}
+          onChange={(v) => setTweak('paper', v)} />
+        <TweakSection label="Typography" />
+        <TweakSelect label="Display font" value={t.displayFont}
+          options={["Newsreader", "Spectral", "Hanken Grotesk"]}
+          onChange={(v) => setTweak('displayFont', v)} />
+      </TweaksPanel>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<App />);
+</script>
+<!-- Spectral fallback font for tweak -->
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+
+<script>
+(async () => {
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  @page { margin: 0.5cm; }\n  html, body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }\n  section, article, figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>
